@@ -11,6 +11,7 @@ command "langcodes-check" {
         content "langcodes-check\nlangcodes-check -reserved lang,L,exit,help"
         example "Shipped table only" "langcodes-check"
         example "Also reject shell command names" "langcodes-check -reserved lang,L,exit,help"
+        example "Interactive help" "langcodes-check -help/interact"
     }
 
     section "reserved" {

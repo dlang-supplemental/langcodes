@@ -4,6 +4,11 @@
 
 Shipped locale tags and the collision checker.
 
+=== Checker help on prohelp 0.3.1
+
+* The check executable depends on prohelp 0.3.1. Help is `-help/interact`. A help usage error exits 2.
+* Detail: link:changelog-details/2026-12-05%20-%20prohelp%200.3.1.adoc[Checker help on prohelp 0.3.1].
+
 === Initial language tag table
 
 * BCP 47 tags with an English name, an endonym, and a region group (Africa, Americas, Asia, Europe, Oceania, Other).

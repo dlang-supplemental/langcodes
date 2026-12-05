@@ -26,5 +26,5 @@ subPackage {
     importPaths "check"
     stringImportPaths "check"
     dependency "langcodes" version="*"
-    dependency "prohelp" version="~>0.2.5"
+    dependency "prohelp" version="~>0.3.1"
 }

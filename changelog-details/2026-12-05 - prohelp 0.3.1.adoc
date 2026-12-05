@@ -1,0 +1,9 @@
+= 2026-12-05
+
+== Checker help on prohelp 0.3.1
+
+The collision checker follows the help spellings prohelp 0.3.1 renders.
+
+* `langcodes-check -help/interact` opens interactive help. `--help` is still accepted and lowered to `-help`.
+* Help usage errors exit 2, because the checker uses `interceptHelp`.
+* The library configuration does not depend on prohelp.

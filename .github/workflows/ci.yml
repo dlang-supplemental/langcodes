@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main, feat/initial-table]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Library tests on the three desktop OS families.
+# macOS DMD is omitted: official DMD has no macOS arm64 toolchain, and
+# macos-latest is arm64. This package has no architecture-specific code.
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: linux-x64 ldc
+            os: ubuntu-latest
+            compiler: ldc-latest
+            dub_compiler: ldc2
+          - name: linux-x64 dmd
+            os: ubuntu-latest
+            compiler: dmd-latest
+            dub_compiler: dmd
+          - name: windows-x64 ldc
+            os: windows-latest
+            compiler: ldc-latest
+            dub_compiler: ldc2
+          - name: windows-x64 dmd
+            os: windows-latest
+            compiler: dmd-latest
+            dub_compiler: dmd
+          - name: macos-arm64 ldc
+            os: macos-latest
+            compiler: ldc-latest
+            dub_compiler: ldc2
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dlang-community/setup-dlang@v2
+        with:
+          compiler: ${{ matrix.compiler }}
+      - name: Unit tests
+        run: dub test --compiler=${{ matrix.dub_compiler }}
+      - name: Build the collision checker
+        run: dub build :check --compiler=${{ matrix.dub_compiler }}
+      - name: Shipped table passes the checker
+        run: dub run :check --compiler=${{ matrix.dub_compiler }} -- -reserved lang,L,exit,help

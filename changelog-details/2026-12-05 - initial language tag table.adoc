@@ -1,0 +1,16 @@
+= 2026-12-05
+
+== Initial language tag table
+
+The first release is the table a shell can ship, plus the check that keeps hyphenless forms unambiguous.
+
+* Canonical lookup is `@safe` and `@nogc`. Listing variants and building the collision report use the process garbage collector. The package does not depend on `tgc`.
+* The checker executable is the `check` subpackage. It links `prohelp` so `-help` renders `check/help.sdl`. The library configuration does not depend on `prohelp`.
+* macOS CI runs LDC only. Official DMD has no macOS arm64 toolchain, and the hosted macOS runner is arm64.
+
+== Provisional
+
+* Language-only tags are in the Other group until a primary region is chosen for each of them.
+* `tr-TR` is in Asia (UN Western Asia). A shell that lists Turkish under Europe will want this moved.
+* Unix-root matching uses the whole directory list, including the 4-letter names `proc`, `home`, `root`, and `boot`, not only 3-letter codes.
+* Bare `langcodes-check` runs the check. It does not dump help. Help is `-help` and `-help/interact`.

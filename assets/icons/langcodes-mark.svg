@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" role="img" aria-label="langcodes">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1C3D60"/>
+      <stop offset="1" stop-color="#112840"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="14" x2="0" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F8F4EC"/>
+      <stop offset="1" stop-color="#E8DFCF"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="24.6" x2="0" y2="35.4" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D99A45"/>
+      <stop offset="1" stop-color="#B5741F"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#tile)"/>
+  <rect x="0.5" y="0.5" width="63" height="63" rx="13.5" fill="none" stroke="#F3EDE3" stroke-opacity="0.1"/>
+  <g transform="translate(4.7 6.8) scale(0.84)">
+    <path fill="url(#paper)" fill-rule="evenodd" stroke="#16324F" stroke-width="2.5" stroke-linejoin="round" d="M17 14H55A5 5 0 0 1 60 19V41A5 5 0 0 1 55 46H17L5 34V26ZM11 30A3 3 0 1 0 17 30A3 3 0 1 0 11 30Z"/>
+    <path fill="url(#amber)" fill-rule="evenodd" d="M8.6 30A5.4 5.4 0 1 0 19.4 30A5.4 5.4 0 1 0 8.6 30ZM11 30A3 3 0 1 0 17 30A3 3 0 1 0 11 30Z"/>
+    <circle cx="14" cy="30" r="3" fill="none" stroke="#16324F" stroke-width="1"/>
+    <path fill="#1F6F78" fill-rule="evenodd" d="M37.2 18.5H42.8L51 41.5H45.6L43.9 36.5H36.1L34.4 41.5H29ZM37.79 32H42.21L40 25.8Z"/>
+  </g>
+</svg>

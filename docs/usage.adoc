@@ -1,0 +1,33 @@
+= Language tags
+
+`langcodes` resolves a BCP 47 tag to the canonical form the shell ships, lists regional variants, and checks that hyphenless forms do not collide.
+
+== Resolve a tag
+
+`en-US`, `en_us`, `EN_US`, and `enus` are the same tag. Hyphenless text matches the table only. A string that is not in the table is not a tag, even when it could be split into letters.
+
+[source,d]
+----
+import langcodes;
+
+auto tag = parseTag("zhhant");
+assert(tag.ok && tag.tag.canonical == "zh-Hant");
+assert(mappingLine("es419").text == "es-419 : es419 / es_419");
+----
+
+== Narrow the list
+
+`variantsOf("en")` returns every shipped English tag. `inRegion("africa")` returns the Africa group. Names are case-insensitive. `regions()` is Africa, Americas, Asia, Europe, Oceania, Other.
+
+Language-only tags use Other. That is provisional: `en` is not a continent. `tr-TR` is Asia (UN Western Asia). That is provisional too.
+
+== Check collisions
+
+[source,powershell]
+----
+dub run langcodes:check -- -reserved lang,L,exit,help
+----
+
+Exit 0 means the shipped table is clean. A collision line names the kind (`ambiguous`, `reserved`, or `unix-root`), the form, and the canonical tags.
+
+The long form of help is `-help/interact`. `--reserved` is accepted as well. `-h` and `?` open help and are not the forms to teach. There is no tilde fallback.

@@ -1,0 +1,14 @@
+= Changelog
+
+== 2026-12-05
+
+Shipped locale tags and the collision checker.
+
+=== Initial language tag table
+
+* BCP 47 tags with an English name, an endonym, and a region group (Africa, Americas, Asia, Europe, Oceania, Other).
+* `parseTag` accepts `en-US`, `en_us`, `EN_US`, and hyphenless `enus`, and returns the canonical tag. Hyphenless input matches the table only.
+* `variantsOf`, `inRegion`, `regions`, and `mappingLine` (`en-US : enus / en_us`).
+* `checkCollisions`, and `dub run langcodes:check`, fail when a hyphenless or underscore form is ambiguous, equals a reserved word, or a code equals a Unix root directory name. The shipped table passes.
+* Language-only tags use the region group Other. `tr-TR` is Asia. Both placements are provisional.
+* Detail: link:changelog-details/2026-12-05%20-%20initial%20language%20tag%20table.adoc[Initial language tag table].

@@ -1,0 +1,32 @@
+command "langcodes-check" {
+    title "Language tag collision check"
+    summary "Report locale forms that are ambiguous or that match a reserved name."
+    description "Checks the shipped BCP 47 table. A hyphenless or underscore form that maps to more than one tag, a form that equals a reserved command name, or a code that equals a Unix root directory name is a collision. The process exits 0 when the table is clean, 1 when it reports a collision, and 2 on a usage error."
+    homepage "https://github.com/dlang-supplemental/langcodes"
+    docs "https://github.com/dlang-supplemental/langcodes/blob/main/docs/usage.adoc"
+    issues "https://github.com/dlang-supplemental/langcodes/issues"
+
+    section "start" {
+        summary "Check the shipped table"
+        content "langcodes-check\nlangcodes-check -reserved lang,L,exit,help"
+        example "Shipped table only" "langcodes-check"
+        example "Also reject shell command names" "langcodes-check -reserved lang,L,exit,help"
+    }
+
+    section "reserved" {
+        summary "Names the locale forms must not match"
+        option "-reserved" "words" "Comma-separated command names. Repeat the switch to add another list."
+        example "One list" "langcodes-check -reserved lang,L,exit,help"
+    }
+
+    section "results" {
+        summary "How to read a collision line"
+        content "Each line names the kind (ambiguous, reserved, or unix-root), the form, and the canonical tags. No output and exit 0 means the table is clean."
+        example "Ambiguous hyphenless form" "ambiguous enus -> en-US, enu-S"
+    }
+
+    section "compatibility" {
+        summary "Shells where a form is unavailable"
+        content "The long form is -reserved and -help/interact. dub examples also pass --reserved and --help; both are accepted.\n-h is accepted and not taught.\n? is a help trigger in this build and is not taught. zsh and bash glob ?. There is no tilde fallback.\nGit Bash can mangle a leading slash, so help sections use -help/compatibility rather than a bare slash."
+    }
+}

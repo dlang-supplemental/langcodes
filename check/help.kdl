@@ -1,4 +1,5 @@
 command "langcodes-check" {
+    bare "acts"
     title "Language tag collision check"
     summary "Report locale forms that are ambiguous or that match a reserved name."
     description "Checks the shipped BCP 47 table. A hyphenless or underscore form that maps to more than one tag, a form that equals a reserved command name, or a code that equals a Unix root directory name is a collision. The process exits 0 when the table is clean, 1 when it reports a collision, and 2 on a usage error."

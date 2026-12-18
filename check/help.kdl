@@ -5,29 +5,33 @@ command "langcodes-check" {
     homepage "https://github.com/dlang-supplemental/langcodes"
     docs "https://github.com/dlang-supplemental/langcodes/blob/main/docs/usage.adoc"
     issues "https://github.com/dlang-supplemental/langcodes/issues"
-
-    section "start" {
+    topic "start" {
         summary "Check the shipped table"
-        content "langcodes-check\nlangcodes-check -reserved lang,L,exit,help"
+        content """
+            langcodes-check
+            langcodes-check -reserved lang,L,exit,help
+            """
         example "Shipped table only" "langcodes-check"
         example "Also reject shell command names" "langcodes-check -reserved lang,L,exit,help"
         example "Interactive help" "langcodes-check -help/interact"
     }
-
-    section "reserved" {
+    topic "reserved" {
         summary "Names the locale forms must not match"
         option "-reserved" "words" "Comma-separated command names. Repeat the switch to add another list."
         example "One list" "langcodes-check -reserved lang,L,exit,help"
     }
-
-    section "results" {
+    topic "results" {
         summary "How to read a collision line"
         content "Each line names the kind (ambiguous, reserved, or unix-root), the form, and the canonical tags. No output and exit 0 means the table is clean."
         example "Ambiguous hyphenless form" "ambiguous enus -> en-US, enu-S"
     }
-
-    section "compatibility" {
+    topic "compatibility" {
         summary "Shells where a form is unavailable"
-        content "The long form is -reserved and -help/interact. dub examples also pass --reserved and --help; both are accepted.\n-h is accepted and not taught.\n? is a help trigger in this build and is not taught. zsh and bash glob ?. There is no tilde fallback.\nGit Bash can mangle a leading slash, so help sections use -help/compatibility rather than a bare slash."
+        content """
+            The long form is -reserved and -help/interact. dub examples also pass --reserved and --help; both are accepted.
+            -h is accepted and not taught.
+            ? is a help trigger in this build and is not taught. zsh and bash glob ?. There is no tilde fallback.
+            Git Bash can mangle a leading slash, so help sections use -help/compatibility rather than a bare slash.
+            """
     }
 }

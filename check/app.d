@@ -9,7 +9,7 @@ import prohelp.intercept : interceptHelp;
 
 int main(string[] args) {
     args = mapHelp(args);
-    auto config = InterceptConfig.fromContent(import("help.sdl"), "help.sdl");
+    auto config = InterceptConfig.fromContent(import("help.kdl"), "help.kdl");
     auto help = interceptHelp(args, config);
     if (help.consumed)
         return help.exitCode;

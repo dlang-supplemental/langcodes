@@ -1,9 +1,9 @@
-catalog "file-ownership" version "1" {
+catalog "file-ownership" version="1" {
     owner "langcodes-check" {
         repository "https://github.com/dlang-supplemental/langcodes"
         icon "assets/icons/langcodes-glyph.svg"
-        file "check/help.sdl" {
-            scope sole
+        file "check/help.kdl" {
+            scope "sole"
             role "Help schema for the langcodes collision checker."
         }
     }
